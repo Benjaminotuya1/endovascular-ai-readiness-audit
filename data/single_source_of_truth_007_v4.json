@@ -1,0 +1,1084 @@
+{
+  "flow": {
+    "query_counts": {
+      "Aortic_2019_2023": 45,
+      "Aortic_2024_2026": 45,
+      "Carotid_2019_2023": 45,
+      "Carotid_2024_2026": 45,
+      "PAD_2019_2023": 45,
+      "PAD_2024_2026": 45,
+      "JEVT_2019_2023": 2,
+      "JEVT_2024_2026": 19,
+      "LLM_Vascular_2023_2026": 43
+    },
+    "N_harvested": 326,
+    "N_excluded_noabs_or_year": 7,
+    "N_excluded_nonprimary_or_excl": 80,
+    "N_excluded_offtopic": 55,
+    "N_primary": 162,
+    "N_fulltext_audited": 61,
+    "N_manual_audit_excluded": 22
+  },
+  "N_primary": 162,
+  "pre_n": 82,
+  "post_n": 80,
+  "jevt_primary_count": 14,
+  "readiness": {
+    "Has_ExternalVal": {
+      "label": "External Validation",
+      "k": 20,
+      "N": 162,
+      "pct": 12.3,
+      "ci_lo": 8.1,
+      "ci_hi": 18.3,
+      "pre_k": 3,
+      "pre_n": 82,
+      "pre_pct": 3.7,
+      "post_k": 17,
+      "post_n": 80,
+      "post_pct": 21.2,
+      "p_era": 0.0007,
+      "p_holm": 0.0039
+    },
+    "Has_Calibration": {
+      "label": "Calibration",
+      "k": 21,
+      "N": 162,
+      "pct": 13.0,
+      "ci_lo": 8.6,
+      "ci_hi": 19.0,
+      "pre_k": 4,
+      "pre_n": 82,
+      "pre_pct": 4.9,
+      "post_k": 17,
+      "post_n": 80,
+      "post_pct": 21.2,
+      "p_era": 0.0021,
+      "p_holm": 0.0088
+    },
+    "Has_DCA": {
+      "label": "Decision Curve Analysis",
+      "k": 9,
+      "N": 162,
+      "pct": 5.6,
+      "ci_lo": 2.9,
+      "ci_hi": 10.2,
+      "pre_k": 2,
+      "pre_n": 82,
+      "pre_pct": 2.4,
+      "post_k": 7,
+      "post_n": 80,
+      "post_pct": 8.8,
+      "p_era": 0.0965,
+      "p_holm": 0.2896
+    },
+    "Is_Prospective": {
+      "label": "Prospective Design",
+      "k": 13,
+      "N": 162,
+      "pct": 8.0,
+      "ci_lo": 4.7,
+      "ci_hi": 13.2,
+      "pre_k": 4,
+      "pre_n": 82,
+      "pre_pct": 4.9,
+      "post_k": 9,
+      "post_n": 80,
+      "post_pct": 11.2,
+      "p_era": 0.1579,
+      "p_holm": 0.3158
+    },
+    "Is_Multicenter": {
+      "label": "Multicenter / Registry",
+      "k": 24,
+      "N": 162,
+      "pct": 14.8,
+      "ci_lo": 10.2,
+      "ci_hi": 21.1,
+      "pre_k": 5,
+      "pre_n": 82,
+      "pre_pct": 6.1,
+      "post_k": 19,
+      "post_n": 80,
+      "post_pct": 23.8,
+      "p_era": 0.0018,
+      "p_holm": 0.0088
+    },
+    "Has_Explainability": {
+      "label": "Explainability (SHAP/Grad-CAM)",
+      "k": 27,
+      "N": 162,
+      "pct": 16.7,
+      "ci_lo": 11.7,
+      "ci_hi": 23.2,
+      "pre_k": 4,
+      "pre_n": 82,
+      "pre_pct": 4.9,
+      "post_k": 23,
+      "post_n": 80,
+      "post_pct": 28.8,
+      "p_era": 0.0,
+      "p_holm": 0.0003
+    },
+    "Has_OpenCode": {
+      "label": "Open Code / GitHub",
+      "k": 2,
+      "N": 162,
+      "pct": 1.2,
+      "ci_lo": 0.3,
+      "ci_hi": 4.4,
+      "pre_k": 1,
+      "pre_n": 82,
+      "pre_pct": 1.2,
+      "post_k": 1,
+      "post_n": 80,
+      "post_pct": 1.2,
+      "p_era": 1.0,
+      "p_holm": 1.0
+    }
+  },
+  "stress_tests": [
+    {
+      "subgroup": "All verified studies (N = 162)",
+      "pre_str": "3.7% (3/82)",
+      "post_str": "21.2% (17/80)",
+      "p_val": 0.0007
+    },
+    {
+      "subgroup": "Excluding all JEVT studies (n = 148)",
+      "pre_str": "3.7% (3/81)",
+      "post_str": "22.4% (15/67)",
+      "p_val": 0.0007
+    },
+    {
+      "subgroup": "Excluding LLM/foundation studies (n = 150)",
+      "pre_str": "3.7% (3/82)",
+      "post_str": "25.0% (17/68)",
+      "p_val": 0.0002
+    },
+    {
+      "subgroup": "Within Aortic / AAA / EVAR",
+      "pre_str": "0.0% (0/16)",
+      "post_str": "11.1% (3/27)",
+      "p_val": 0.2824
+    },
+    {
+      "subgroup": "Within Carotid / CAS / CEA",
+      "pre_str": "2.6% (1/38)",
+      "post_str": "23.1% (6/26)",
+      "p_val": 0.0151
+    },
+    {
+      "subgroup": "Within PAD / CLTI / Peripheral",
+      "pre_str": "7.1% (2/28)",
+      "post_str": "29.6% (8/27)",
+      "p_val": 0.0403
+    }
+  ],
+  "ecri": {
+    "median": 0.0,
+    "iqr_lo": 0.0,
+    "iqr_hi": 15.0,
+    "mean": 10.7,
+    "zero_k": 97,
+    "zero_pct": 59.9,
+    "ready_k": 12,
+    "ready_pct": 7.4,
+    "p_era": 0.0,
+    "eq_p_era": 0.0,
+    "spearman_weighted_vs_equal": 0.987
+  },
+  "domains": {
+    "Aortic / AAA / EVAR": {
+      "n": 43,
+      "ext_pct": 7.0,
+      "cal_pct": 9.3,
+      "dca_pct": 2.3,
+      "open_pct": 2.3,
+      "ecri_mean": 7.7
+    },
+    "Carotid / CAS / CEA": {
+      "n": 64,
+      "ext_pct": 10.9,
+      "cal_pct": 14.1,
+      "dca_pct": 9.4,
+      "open_pct": 1.6,
+      "ecri_mean": 11.2
+    },
+    "PAD / CLTI / Peripheral": {
+      "n": 55,
+      "ext_pct": 18.2,
+      "cal_pct": 14.5,
+      "dca_pct": 3.6,
+      "open_pct": 0.0,
+      "ecri_mean": 12.5
+    }
+  },
+  "llm_subcohort": {
+    "n": 12,
+    "ext_k": 0,
+    "ext_pct": 0.0,
+    "cal_k": 2,
+    "cal_pct": 16.7,
+    "dca_k": 0,
+    "dca_pct": 0.0,
+    "open_k": 0,
+    "open_pct": 0.0,
+    "ecri_mean": 7.5
+  },
+  "fulltext_audit": {
+    "n": 61,
+    "metrics": {
+      "Has_ExternalVal": {
+        "label": "External Validation",
+        "abs_k": 7,
+        "ft_k": 23,
+        "abs_pct": 11.5,
+        "ft_pct": 37.7,
+        "gap_pp": 26.2,
+        "kappa": 0.353
+      },
+      "Has_Calibration": {
+        "label": "Calibration",
+        "abs_k": 6,
+        "ft_k": 14,
+        "abs_pct": 9.8,
+        "ft_pct": 23.0,
+        "gap_pp": 13.2,
+        "kappa": 0.536
+      },
+      "Has_DCA": {
+        "label": "Decision Curve Analysis",
+        "abs_k": 2,
+        "ft_k": 10,
+        "abs_pct": 3.3,
+        "ft_pct": 16.4,
+        "gap_pp": 13.1,
+        "kappa": 0.295
+      },
+      "Is_Prospective": {
+        "label": "Prospective Design",
+        "abs_k": 4,
+        "ft_k": 15,
+        "abs_pct": 6.6,
+        "ft_pct": 24.6,
+        "gap_pp": 18.0,
+        "kappa": 0.237
+      },
+      "Is_Multicenter": {
+        "label": "Multicenter / Registry",
+        "abs_k": 7,
+        "ft_k": 27,
+        "abs_pct": 11.5,
+        "ft_pct": 44.3,
+        "gap_pp": 32.8,
+        "kappa": 0.281
+      },
+      "Has_Explainability": {
+        "label": "Explainability (SHAP/Grad-CAM)",
+        "abs_k": 11,
+        "ft_k": 36,
+        "abs_pct": 18.0,
+        "ft_pct": 59.0,
+        "gap_pp": 41.0,
+        "kappa": 0.265
+      },
+      "Has_OpenCode": {
+        "label": "Open Code / GitHub",
+        "abs_k": 1,
+        "ft_k": 11,
+        "abs_pct": 1.6,
+        "ft_pct": 18.0,
+        "gap_pp": 16.4,
+        "kappa": 0.141
+      }
+    },
+    "kappa_min": 0.141,
+    "kappa_max": 0.536
+  },
+  "auc": {
+    "int_n": 56,
+    "int_med": 0.869,
+    "int_q25": 0.81,
+    "int_q75": 0.901,
+    "ext_n": 8,
+    "ext_med": 0.785,
+    "ext_q25": 0.736,
+    "ext_q75": 0.873,
+    "mwu_p": 0.1383
+  },
+  "dca_grid": {
+    "primary_30_10": {
+      "delta_alpha": 1.35,
+      "harm_pt": 17.5,
+      "brier_recal": 0.0784,
+      "brier_uncal": 0.1234,
+      "bss_recal": 0.129,
+      "bss_uncal": -0.372,
+      "nb_recal_20": 0.0218,
+      "nb_uncal_20": -0.0102,
+      "nb_recal_30": 0.011,
+      "nb_uncal_30": -0.0389
+    },
+    "mild_25_10": {
+      "delta_alpha": 1.099,
+      "harm_pt": 19.5,
+      "brier_recal": 0.078,
+      "brier_uncal": 0.107,
+      "bss_recal": 0.134,
+      "bss_uncal": -0.188,
+      "nb_recal_20": 0.022,
+      "nb_uncal_20": -0.0021,
+      "nb_recal_30": 0.0116,
+      "nb_uncal_30": -0.0242
+    },
+    "mild_20_10": {
+      "delta_alpha": 0.811,
+      "harm_pt": 24.0,
+      "brier_recal": 0.0786,
+      "brier_uncal": 0.0934,
+      "bss_recal": 0.127,
+      "bss_uncal": -0.038,
+      "nb_recal_20": 0.0207,
+      "nb_uncal_20": 0.0066,
+      "nb_recal_30": 0.0105,
+      "nb_uncal_30": -0.0093
+    },
+    "threshold_table": [
+      {
+        "pt_pct": 5,
+        "nb_recal": 0.0642,
+        "nb_uncal_30_10": 0.0609,
+        "nb_uncal_20_10": 0.0617,
+        "nb_all": 0.0526
+      },
+      {
+        "pt_pct": 10,
+        "nb_recal": 0.0433,
+        "nb_uncal_30_10": 0.0319,
+        "nb_uncal_20_10": 0.0367,
+        "nb_all": 0.0
+      },
+      {
+        "pt_pct": 15,
+        "nb_recal": 0.0305,
+        "nb_uncal_30_10": 0.0088,
+        "nb_uncal_20_10": 0.0194,
+        "nb_all": -0.0588
+      },
+      {
+        "pt_pct": 20,
+        "nb_recal": 0.0218,
+        "nb_uncal_30_10": -0.0102,
+        "nb_uncal_20_10": 0.0066,
+        "nb_all": -0.125
+      },
+      {
+        "pt_pct": 25,
+        "nb_recal": 0.0155,
+        "nb_uncal_30_10": -0.0259,
+        "nb_uncal_20_10": -0.0023,
+        "nb_all": -0.2
+      },
+      {
+        "pt_pct": 30,
+        "nb_recal": 0.011,
+        "nb_uncal_30_10": -0.0389,
+        "nb_uncal_20_10": -0.0093,
+        "nb_all": -0.2857
+      },
+      {
+        "pt_pct": 35,
+        "nb_recal": 0.0078,
+        "nb_uncal_30_10": -0.0502,
+        "nb_uncal_20_10": -0.0144,
+        "nb_all": -0.3846
+      },
+      {
+        "pt_pct": 40,
+        "nb_recal": 0.0058,
+        "nb_uncal_30_10": -0.0592,
+        "nb_uncal_20_10": -0.018,
+        "nb_all": -0.5
+      },
+      {
+        "pt_pct": 45,
+        "nb_recal": 0.0039,
+        "nb_uncal_30_10": -0.0667,
+        "nb_uncal_20_10": -0.0204,
+        "nb_all": -0.6364
+      }
+    ],
+    "grid_min_harm_pt": 12.0,
+    "grid_max_harm_pt": 45.0
+  },
+  "verified_refs_count": 74,
+  "verified_refs": {
+    "EV078": {
+      "citation": "Fischer D, Webster C, Lareyre F, Ducasse E, Caradu C. High-Risk Carotid Lesion Segmentation: Advancing Stroke Risk Detection With Deep Learning. J Endovasc Ther. 2026;33(5):2689-2701. doi:10.1177/15266028251381672",
+      "journal": "J Endovasc Ther",
+      "domain": "Carotid / CAS / CEA",
+      "ecri": 0,
+      "is_jevt": true,
+      "is_llm": false,
+      "year": 2026
+    },
+    "EV156": {
+      "citation": "Kappe KO, Smorenburg SPM, Hoksbergen AWJ, Wolterink JM, Yeung KK. Deep Learning-Based Intraoperative Stent Graft Segmentation on Completion Digital Subtraction Angiography During Endovascular Aneurysm Repair. J Endovasc Ther. 2023;30(6):822-827. doi:10.1177/15266028221105840",
+      "journal": "J Endovasc Ther",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 0,
+      "is_jevt": true,
+      "is_llm": false,
+      "year": 2023
+    },
+    "EV157": {
+      "citation": "Bozzani A, Destefanis Gallo E, Salzillo I, Arici V, Crippa M, Stella GM. Circulating Metalloproteinase Inhibitors and Artificial Intelligence-Derived Radiomics Predict Persistent Endoleak After Endovascular Abdominal Aortic Aneurysm Repair: A Multimodal Biological-Imaging Model. J Endovasc Ther. 2026:15266028261493859. doi:10.1177/15266028261493859",
+      "journal": "J Endovasc Ther",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 20,
+      "is_jevt": true,
+      "is_llm": false,
+      "year": 2026
+    },
+    "EV159": {
+      "citation": "Battaglia L, Spinella G, Magliocco M, Pane B, Pratesi G, Auricchio F, et al. Comparing Manual and Semi-Automatic AI-Based Methods for Aortic Landing Zone Assessment for Endovascular Treatment of Thoracic Aortic Aneurysm. J Endovasc Ther. 2026:15266028261479284. doi:10.1177/15266028261479284",
+      "journal": "J Endovasc Ther",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 0,
+      "is_jevt": true,
+      "is_llm": false,
+      "year": 2026
+    },
+    "EV160": {
+      "citation": "Akouris PP, Kim S, Javidan AP, McIntosh C, Crawford SA. Development and Validation of a Deep Learning-Based Segmentation Method for Fenestration Marker and Graft Body Identification in Fenestrated Endovascular Aortic Repair. J Endovasc Ther. 2026:15266028261437610. doi:10.1177/15266028261437610",
+      "journal": "J Endovasc Ther",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 0,
+      "is_jevt": true,
+      "is_llm": false,
+      "year": 2026
+    },
+    "EV161": {
+      "citation": "Wu Z, Lin J, Guo P, Cai F, Zhang J, Li W, et al. Radiomics-Based Risk Assessment Correlates With Outcomes in Patients With Acute Type B Aortic Dissection Undergoing Thoracic Endovascular Repair. J Endovasc Ther. 2026;33(2):784-793. doi:10.1177/15266028241275828",
+      "journal": "J Endovasc Ther",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 0,
+      "is_jevt": true,
+      "is_llm": false,
+      "year": 2026
+    },
+    "EV162": {
+      "citation": "Hou X, Xu S, Lin T, Liu L, Guo P, Cai F, et al. Establishing a Classification System for Predicting Flow-Limiting Dissection After Balloon Angioplasty Using Explainable Machine-Learning Models: A Multicenter Retrospective Cohort Study. J Endovasc Ther. 2026;33(2):721-730. doi:10.1177/15266028241268653",
+      "journal": "J Endovasc Ther",
+      "domain": "PAD / CLTI / Peripheral",
+      "ecri": 15,
+      "is_jevt": true,
+      "is_llm": false,
+      "year": 2026
+    },
+    "EV163": {
+      "citation": "Liang Z, Li X, Wang D, Zhao B, Bi J, Cui D, et al. Predicting the Severity of Infrapopliteal Artery Lesions in Patients With Peripheral Artery Disease Using Interpretable Machine Learning. J Endovasc Ther. 2026:15266028261425482. doi:10.1177/15266028261425482",
+      "journal": "J Endovasc Ther",
+      "domain": "PAD / CLTI / Peripheral",
+      "ecri": 70,
+      "is_jevt": true,
+      "is_llm": false,
+      "year": 2026
+    },
+    "EV164": {
+      "citation": "Wegner M, Fontaine V, Nana P, Dieffenbach BV, Fabre D, Haulon S. Artificial Intelligence-Assisted Sac Diameter Assessment for Complex Endovascular Aortic Repair. J Endovasc Ther. 2025;32(4):1172-1181. doi:10.1177/15266028231208159",
+      "journal": "J Endovasc Ther",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 0,
+      "is_jevt": true,
+      "is_llm": false,
+      "year": 2025
+    },
+    "EV165": {
+      "citation": "Li B, Aljabri B, Beaton D, Hussain MA, Lee DS, Wijeysundera DN, et al. Predicting Outcomes Following Carotid Artery Stenting Using Machine Learning. J Endovasc Ther. 2025:15266028251333670. doi:10.1177/15266028251333670",
+      "journal": "J Endovasc Ther",
+      "domain": "Carotid / CAS / CEA",
+      "ecri": 30,
+      "is_jevt": true,
+      "is_llm": false,
+      "year": 2025
+    },
+    "EV166": {
+      "citation": "van Rijswijk RE, Bogdanovic M, Roy J, Yeung KK, Zeebregts CJ, Geelkerken RH, et al. Multimodal Artificial Intelligence Model for Prediction of Abdominal Aortic Aneurysm Shrinkage After Endovascular Repair ( the ART in EVAR study). J Endovasc Ther. 2025:15266028251314359. doi:10.1177/15266028251314359",
+      "journal": "J Endovasc Ther",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 15,
+      "is_jevt": true,
+      "is_llm": false,
+      "year": 2025
+    },
+    "EV167": {
+      "citation": "Hatzl J, Uhl C, Barb A, Henning D, Fiering J, El-Sanosy E, et al. External Validation of Fully-Automated Infrarenal Maximum Aortic Aneurysm Diameter Measurements in Computed Tomography Angiography Scans Using Artificial Intelligence (PRAEVAorta 2). J Endovasc Ther. 2024:15266028241295563. doi:10.1177/15266028241295563",
+      "journal": "J Endovasc Ther",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 55,
+      "is_jevt": true,
+      "is_llm": false,
+      "year": 2024
+    },
+    "EV168": {
+      "citation": "Zhou M, Luo X, Wang X, Xie T, Wang Y, Shi Z, et al. Deep Learning Prediction for Distal Aortic Remodeling After Thoracic Endovascular Aortic Repair in Stanford Type B Aortic Dissection. J Endovasc Ther. 2024;31(5):910-918. doi:10.1177/15266028231160101",
+      "journal": "J Endovasc Ther",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 0,
+      "is_jevt": true,
+      "is_llm": false,
+      "year": 2024
+    },
+    "EV169": {
+      "citation": "Coatsaliou Q, Lareyre F, Raffort J, Webster C, Bicknell C, Pouncey A, et al. Use of Artificial Intelligence With Deep Learning Approaches for the Follow-up of Infrarenal Endovascular Aortic Repair. J Endovasc Ther. 2024:15266028241252097. doi:10.1177/15266028241252097",
+      "journal": "J Endovasc Ther",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 0,
+      "is_jevt": true,
+      "is_llm": false,
+      "year": 2024
+    },
+    "EV002": {
+      "citation": "Cao L, Shi R, Ge Y, Xing L, Zuo P, Jia Y, et al. Fully automatic segmentation of type B aortic dissection from CTA images enabled by deep learning. Eur J Radiol. 2019;121:108713. doi:10.1016/j.ejrad.2019.108713",
+      "journal": "Eur J Radiol",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2019
+    },
+    "EV003": {
+      "citation": "Caradu C, Spampinato B, Vrancianu AM, Bérard X, Ducasse E. Fully automatic volume segmentation of infrarenal abdominal aortic aneurysm computed tomography images with deep learning approaches versus physician controlled manual segmentation. J Vasc Surg. 2021;74(1):246-256.e6. doi:10.1016/j.jvs.2020.11.036",
+      "journal": "J Vasc Surg",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2021
+    },
+    "EV005": {
+      "citation": "Hata A, Yanagawa M, Yamagata K, Suzuki Y, Kido S, Kawata A, et al. Deep learning algorithm for detection of aortic dissection on non-contrast-enhanced CT. Eur Radiol. 2021;31(2):1151-1159. doi:10.1007/s00330-020-07213-w",
+      "journal": "Eur Radiol",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2021
+    },
+    "EV007": {
+      "citation": "Adam C, Fabre D, Mougin J, Zins M, Azarine A, Ardon R, et al. Pre-surgical and Post-surgical Aortic Aneurysm Maximum Diameter Measurement: Full Automation by Artificial Intelligence. Eur J Vasc Endovasc Surg. 2021;62(6):869-877. doi:10.1016/j.ejvs.2021.07.013",
+      "journal": "Eur J Vasc Endovasc Surg",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2021
+    },
+    "EV010": {
+      "citation": "Hyer JM, White S, Cloyd J, Dillhoff M, Tsung A, Pawlik TM, et al. Can We Improve Prediction of Adverse Surgical Outcomes? Development of a Surgical Complexity Score Using a Novel Machine Learning Technique. J Am Coll Surg. 2020;230(1):43-52.e1. doi:10.1016/j.jamcollsurg.2019.09.015",
+      "journal": "J Am Coll Surg",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2020
+    },
+    "EV011": {
+      "citation": "Harris RJ, Kim S, Lohr J, Towey S, Velichkovich Z, Kabachenko T, et al. Classification of Aortic Dissection and Rupture on Post-contrast CT Images Using a Convolutional Neural Network. J Digit Imaging. 2019;32(6):939-946. doi:10.1007/s10278-019-00281-5",
+      "journal": "J Digit Imaging",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2019
+    },
+    "EV012": {
+      "citation": "Chen D, Zhang X, Mei Y, Liao F, Xu H, Li Z, et al. Multi-stage learning for segmentation of aortic dissections using a prior aortic anatomy simplification. Med Image Anal. 2021;69:101931. doi:10.1016/j.media.2020.101931",
+      "journal": "Med Image Anal",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 10,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2021
+    },
+    "EV014": {
+      "citation": "Lindquist Liljeqvist M, Bogdanovic M, Siika A, Gasser TC, Hultgren R, Roy J. Geometric and biomechanical modeling aided by machine learning improves the prediction of growth and rupture of small abdominal aortic aneurysms. Sci Rep. 2021;11(1):18040. doi:10.1038/s41598-021-96512-3",
+      "journal": "Sci Rep",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2021
+    },
+    "EV015": {
+      "citation": "Kim S, Jiang Z, Zambrano BA, Jang Y, Baek S, Yoo S, et al. Deep Learning on Multiphysical Features and Hemodynamic Modeling for Abdominal Aortic Aneurysm Growth Prediction. IEEE Trans Med Imaging. 2023;42(1):196-208. doi:10.1109/TMI.2022.3206142",
+      "journal": "IEEE Trans Med Imaging",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2023
+    },
+    "EV016": {
+      "citation": "Caradu C, Pouncey AL, Lakhlifi E, Brunet C, Bérard X, Ducasse E. Fully automatic volume segmentation using deep learning approaches to assess aneurysmal sac evolution after infrarenal endovascular aortic repair. J Vasc Surg. 2022;76(3):620-630.e3. doi:10.1016/j.jvs.2022.03.891",
+      "journal": "J Vasc Surg",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2022
+    },
+    "EV017": {
+      "citation": "Guo T, Fang Z, Yang G, Zhou Y, Ding N, Peng W, et al. Machine Learning Models for Predicting In-Hospital Mortality in Acute Aortic Dissection Patients. Front Cardiovasc Med. 2021;8:727773. doi:10.3389/fcvm.2021.727773",
+      "journal": "Front Cardiovasc Med",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 5,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2021
+    },
+    "EV018": {
+      "citation": "Hahn LD, Mistelbauer G, Higashigaito K, Koci M, Willemink MJ, Sailer AM, et al. CT-based True- and False-Lumen Segmentation in Type B Aortic Dissection Using Machine Learning. Radiol Cardiothorac Imaging. 2020;2(3):e190179. doi:10.1148/ryct.2020190179",
+      "journal": "Radiol Cardiothorac Imaging",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2020
+    },
+    "EV019": {
+      "citation": "Yu Y, Gao Y, Wei J, Liao F, Xiao Q, Zhang J, et al. A Three-Dimensional Deep Convolutional Neural Network for Automatic Segmentation and Diameter Measurement of Type B Aortic Dissection. Korean J Radiol. 2021;22(2):168-178. doi:10.3348/kjr.2020.0313",
+      "journal": "Korean J Radiol",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2021
+    },
+    "EV020": {
+      "citation": "Hirata K, Nakaura T, Nakagawa M, Kidoh M, Oda S, Utsunomiya D, et al. Machine Learning to Predict the Rapid Growth of Small Abdominal Aortic Aneurysm. J Comput Assist Tomogr. 2020;44(1):37-42. doi:10.1097/RCT.0000000000000958",
+      "journal": "J Comput Assist Tomogr",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2020
+    },
+    "EV021": {
+      "citation": "Ho VT, Hull MM, Lancaster E, Flanagan C, Harris JE, Prentice HA, et al. Volumetric Aortic Sac Surveillance Improves Prediction of Reintervention After Endovascular Aneurysm Repair. J Vasc Surg. 2026. doi:10.1016/j.jvs.2026.11.046",
+      "journal": "J Vasc Surg",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2026
+    },
+    "EV022": {
+      "citation": "Feng J, Zhang L, Li PJ, Dong Q, Liu P, He X. Association between postoperative renal attenuation ratio and subsequent renal volume loss after thoracic endovascular aortic repair for type B aortic dissection with renal artery involvement: an artificial intelligence-assisted quantitative CTA study. Quant Imaging Med Surg. 2026;16(12):955. doi:10.21037/qims-2026-0737",
+      "journal": "Quant Imaging Med Surg",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2026
+    },
+    "EV001": {
+      "citation": "Sheth SA, Lopez-Rivera V, Barman A, Grotta JC, Yoo AJ, Lee S, et al. Machine Learning-Enabled Automated Determination of Acute Ischemic Core From Computed Tomography Angiography. Stroke. 2019;50(11):3093-3100. doi:10.1161/STROKEAHA.119.026189",
+      "journal": "Stroke",
+      "domain": "Carotid / CAS / CEA",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2019
+    },
+    "EV008": {
+      "citation": "Karamchandani RR, Helms AM, Satyanarayana S, Yang H, Clemente JD, Defilipp G, et al. Automated detection of intracranial large vessel occlusions using Viz.ai software: Experience in a large, integrated stroke network. Brain Behav. 2023;13(1):e2808. doi:10.1002/brb3.2808",
+      "journal": "Brain Behav",
+      "domain": "Carotid / CAS / CEA",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2023
+    },
+    "EV030": {
+      "citation": "Zhang R, Zhang Q, Ji A, Lv P, Zhang J, Fu C, et al. Identification of high-risk carotid plaque with MRI-based radiomics and machine learning. Eur Radiol. 2021;31(5):3116-3126. doi:10.1007/s00330-020-07361-z",
+      "journal": "Eur Radiol",
+      "domain": "Carotid / CAS / CEA",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2021
+    },
+    "EV032": {
+      "citation": "Jain PK, Sharma N, Giannopoulos AA, Saba L, Nicolaides A, Suri JS. Hybrid deep learning segmentation models for atherosclerotic plaque in internal carotid artery B-mode ultrasound. Comput Biol Med. 2021;136:104721. doi:10.1016/j.compbiomed.2021.104721",
+      "journal": "Comput Biol Med",
+      "domain": "Carotid / CAS / CEA",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2021
+    },
+    "EV033": {
+      "citation": "Jamthikar AD, Gupta D, Mantella LE, Saba L, Laird JR, Johri AM, et al. Multiclass machine learning vs. conventional calculators for stroke/CVD risk assessment using carotid plaque predictors with coronary angiography scores as gold standard: a 500 participants study. Int J Cardiovasc Imaging. 2021;37(4):1171-1187. doi:10.1007/s10554-020-02099-7",
+      "journal": "Int J Cardiovasc Imaging",
+      "domain": "Carotid / CAS / CEA",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2021
+    },
+    "EV034": {
+      "citation": "Skandha SS, Gupta SK, Saba L, Koppula VK, Johri AM, Khanna NN, et al. 3-D optimized classification and characterization artificial intelligence paradigm for cardiovascular/stroke risk stratification using carotid ultrasound-based delineated plaque: Atheromatic™ 2.0. Comput Biol Med. 2020;125:103958. doi:10.1016/j.compbiomed.2020.103958",
+      "journal": "Comput Biol Med",
+      "domain": "Carotid / CAS / CEA",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2020
+    },
+    "EV035": {
+      "citation": "Saba L, Sanagala SS, Gupta SK, Koppula VK, Johri AM, Sharma AM, et al. Ultrasound-based internal carotid artery plaque characterization using deep learning paradigm on a supercomputer: a cardiovascular disease/stroke risk assessment system. Int J Cardiovasc Imaging. 2021;37(5):1511-1528. doi:10.1007/s10554-020-02124-9",
+      "journal": "Int J Cardiovasc Imaging",
+      "domain": "Carotid / CAS / CEA",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2021
+    },
+    "EV036": {
+      "citation": "Zhou R, Fenster A, Xia Y, Spence JD, Ding M. Deep learning-based carotid media-adventitia and lumen-intima boundary segmentation from three-dimensional ultrasound images. Med Phys. 2019;46(7):3180-3193. doi:10.1002/mp.13581",
+      "journal": "Med Phys",
+      "domain": "Carotid / CAS / CEA",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2019
+    },
+    "EV037": {
+      "citation": "Biswas M, Saba L, Chakrabartty S, Khanna NN, Song H, Suri HS, et al. Two-stage artificial intelligence model for jointly measurement of atherosclerotic wall thickness and plaque burden in carotid ultrasound: A screening tool for cardiovascular/stroke risk assessment. Comput Biol Med. 2020;123:103847. doi:10.1016/j.compbiomed.2020.103847",
+      "journal": "Comput Biol Med",
+      "domain": "Carotid / CAS / CEA",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2020
+    },
+    "EV038": {
+      "citation": "Zhou R, Azarpazhooh MR, Spence JD, Hashemi S, Ma W, Cheng X, et al. Deep Learning-Based Carotid Plaque Segmentation from B-Mode Ultrasound Images. Ultrasound Med Biol. 2021;47(9):2723-2733. doi:10.1016/j.ultrasmedbio.2021.05.023",
+      "journal": "Ultrasound Med Biol",
+      "domain": "Carotid / CAS / CEA",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2021
+    },
+    "EV039": {
+      "citation": "Zhou R, Guo F, Azarpazhooh MR, Hashemi S, Cheng X, Spence JD, et al. Deep Learning-Based Measurement of Total Plaque Area in B-Mode Ultrasound Images. IEEE J Biomed Health Inform. 2021;25(8):2967-2977. doi:10.1109/JBHI.2021.3060163",
+      "journal": "IEEE J Biomed Health Inform",
+      "domain": "Carotid / CAS / CEA",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2021
+    },
+    "EV040": {
+      "citation": "Jamthikar A, Gupta D, Khanna NN, Saba L, Laird JR, Suri JS. Cardiovascular/stroke risk prevention: A new machine learning framework integrating carotid ultrasound image-based phenotypes and its harmonics with conventional risk factors. Indian Heart J. 2020;72(4):258-264. doi:10.1016/j.ihj.2020.06.004",
+      "journal": "Indian Heart J",
+      "domain": "Carotid / CAS / CEA",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2020
+    },
+    "EV041": {
+      "citation": "Drożdż K, Nabrdalik K, Kwiendacz H, Hendel M, Olejarz A, Tomasik A, et al. Risk factors for cardiovascular disease in patients with metabolic-associated fatty liver disease: a machine learning approach. Cardiovasc Diabetol. 2022;21(1):240. doi:10.1186/s12933-022-01672-9",
+      "journal": "Cardiovasc Diabetol",
+      "domain": "Carotid / CAS / CEA",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2022
+    },
+    "EV042": {
+      "citation": "Cilla S, Macchia G, Lenkowicz J, Tran EH, Pierro A, Petrella L, et al. CT angiography-based radiomics as a tool for carotid plaque characterization: a pilot study. Radiol Med. 2022;127(7):743-753. doi:10.1007/s11547-022-01505-5",
+      "journal": "Radiol Med",
+      "domain": "Carotid / CAS / CEA",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2022
+    },
+    "EV043": {
+      "citation": "Saba L, Biswas M, Suri HS, Viskovic K, Laird JR, Cuadrado-Godia E, et al. Ultrasound-based carotid stenosis measurement and risk stratification in diabetic cohort: a deep learning paradigm. Cardiovasc Diagn Ther. 2019;9(5):439-461. doi:10.21037/cdt.2019.09.01",
+      "journal": "Cardiovasc Diagn Ther",
+      "domain": "Carotid / CAS / CEA",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2019
+    },
+    "EV044": {
+      "citation": "Buckler AJ, Gotto AM Jr, Rajeev A, Nicolaou A, Sakamoto A, St Pierre S, et al. Atherosclerosis risk classification with computed tomography angiography: A radiologic-pathologic validation study. Atherosclerosis. 2023;366:42-48. doi:10.1016/j.atherosclerosis.2022.11.013",
+      "journal": "Atherosclerosis",
+      "domain": "Carotid / CAS / CEA",
+      "ecri": 15,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2023
+    },
+    "EV098": {
+      "citation": "Ross EG, Jung K, Dudley JT, Li L, Leeper NJ, Shah NH. Predicting Future Cardiovascular Events in Patients With Peripheral Artery Disease Using Electronic Health Record Data. Circ Cardiovasc Qual Outcomes. 2019;12(3):e004741. doi:10.1161/CIRCOUTCOMES.118.004741",
+      "journal": "Circ Cardiovasc Qual Outcomes",
+      "domain": "PAD / CLTI / Peripheral",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2019
+    },
+    "EV100": {
+      "citation": "Allen J, Liu H, Iqbal S, Zheng D, Stansby G. Deep learning-based photoplethysmography classification for peripheral arterial disease detection: a proof-of-concept study. Physiol Meas. 2021;42(5). doi:10.1088/1361-6579/abf9f3",
+      "journal": "Physiol Meas",
+      "domain": "PAD / CLTI / Peripheral",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2021
+    },
+    "EV101": {
+      "citation": "Weissler EH, Zhang J, Lippmann S, Rusincovitch S, Henao R, Jones WS. Use of Natural Language Processing to Improve Identification of Patients With Peripheral Artery Disease. Circ Cardiovasc Interv. 2020;13(10):e009447. doi:10.1161/CIRCINTERVENTIONS.120.009447",
+      "journal": "Circ Cardiovasc Interv",
+      "domain": "PAD / CLTI / Peripheral",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2020
+    },
+    "EV102": {
+      "citation": "Ghanzouri I, Amal S, Ho V, Safarnejad L, Cabot J, Brown-Johnson CG, et al. Performance and usability testing of an automated tool for detection of peripheral artery disease using electronic health records. Sci Rep. 2022;12(1):13364. doi:10.1038/s41598-022-17180-5",
+      "journal": "Sci Rep",
+      "domain": "PAD / CLTI / Peripheral",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2022
+    },
+    "EV103": {
+      "citation": "Konstantonis G, Singh KV, Sfikakis PP, Jamthikar AD, Kitas GD, Gupta SK, et al. Cardiovascular disease detection using machine learning and carotid/femoral arterial imaging frameworks in rheumatoid arthritis patients. Rheumatol Int. 2022;42(2):215-239. doi:10.1007/s00296-021-05062-4",
+      "journal": "Rheumatol Int",
+      "domain": "PAD / CLTI / Peripheral",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2022
+    },
+    "EV104": {
+      "citation": "Dai L, Zhou Q, Zhou H, Zhang H, Cheng P, Ding M, et al. Deep learning-based classification of lower extremity arterial stenosis in computed tomography angiography. Eur J Radiol. 2021;136:109528. doi:10.1016/j.ejrad.2021.109528",
+      "journal": "Eur J Radiol",
+      "domain": "PAD / CLTI / Peripheral",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2021
+    },
+    "EV105": {
+      "citation": "Austin AM, Ramkumar N, Gladders B, Barnes JA, Eid MA, Moore KO, et al. Using a cohort study of diabetes and peripheral artery disease to compare logistic regression and machine learning via random forest modeling. BMC Med Res Methodol. 2022;22(1):300. doi:10.1186/s12874-022-01774-8",
+      "journal": "BMC Med Res Methodol",
+      "domain": "PAD / CLTI / Peripheral",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2022
+    },
+    "EV106": {
+      "citation": "Ho V, Brown Johnson C, Ghanzouri I, Amal S, Asch S, Ross E. Physician- and Patient-Elicited Barriers and Facilitators to Implementation of a Machine Learning-Based Screening Tool for Peripheral Arterial Disease: Preimplementation Study With Physician and Patient Stakeholders. JMIR Cardio. 2023;7:e44732. doi:10.2196/44732",
+      "journal": "JMIR Cardio",
+      "domain": "PAD / CLTI / Peripheral",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2023
+    },
+    "EV107": {
+      "citation": "Mueller S, Wintergerst MWM, Falahat P, Holz FG, Schaefer C, Schahab N, et al. Multiple instance learning detects peripheral arterial disease from high-resolution color fundus photography. Sci Rep. 2022;12(1):1389. doi:10.1038/s41598-022-05169-z",
+      "journal": "Sci Rep",
+      "domain": "PAD / CLTI / Peripheral",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2022
+    },
+    "EV108": {
+      "citation": "Qutrio Baloch Z, Raza SA, Pathak R, Marone L, Ali A. Machine Learning Confirms Nonlinear Relationship between Severity of Peripheral Arterial Disease, Functional Limitation and Symptom Severity. Diagnostics (Basel). 2020;10(8). doi:10.3390/diagnostics10080515",
+      "journal": "Diagnostics (Basel)",
+      "domain": "PAD / CLTI / Peripheral",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2020
+    },
+    "EV109": {
+      "citation": "Squiers JJ, Thatcher JE, Bastawros DS, Applewhite AJ, Baxter RD, Yi F, et al. Machine learning analysis of multispectral imaging and clinical risk factors to predict amputation wound healing. J Vasc Surg. 2022;75(1):279-285. doi:10.1016/j.jvs.2021.06.478",
+      "journal": "J Vasc Surg",
+      "domain": "PAD / CLTI / Peripheral",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2022
+    },
+    "EV110": {
+      "citation": "Wornow M, Gyang Ross E, Callahan A, Shah NH. APLUS: A Python library for usefulness simulations of machine learning models in healthcare. J Biomed Inform. 2023;139:104319. doi:10.1016/j.jbi.2023.104319",
+      "journal": "J Biomed Inform",
+      "domain": "PAD / CLTI / Peripheral",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2023
+    },
+    "EV111": {
+      "citation": "Zhang D, Li Y, Kalbaugh CA, Shi L, Divers J, Islam S, et al. Machine Learning Approach to Predict In-Hospital Mortality in Patients Admitted for Peripheral Artery Disease in the United States. J Am Heart Assoc. 2022;11(20):e026987. doi:10.1161/JAHA.122.026987",
+      "journal": "J Am Heart Assoc",
+      "domain": "PAD / CLTI / Peripheral",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2022
+    },
+    "EV112": {
+      "citation": "Wang S, Xia C, Zheng Q, Wang A, Tan Q. Machine Learning Models for Predicting the Risk of Hard-to-Heal Diabetic Foot Ulcers in a Chinese Population. Diabetes Metab Syndr Obes. 2022;15:3347-3359. doi:10.2147/DMSO.S383960",
+      "journal": "Diabetes Metab Syndr Obes",
+      "domain": "PAD / CLTI / Peripheral",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2022
+    },
+    "EV115": {
+      "citation": "Al-Ramini A, Hassan M, Fallahtafti F, Takallou MA, Rahman H, Qolomany B, et al. Machine Learning-Based Peripheral Artery Disease Identification Using Laboratory-Based Gait Data. Sensors (Basel). 2022;22(19). doi:10.3390/s22197432",
+      "journal": "Sensors (Basel)",
+      "domain": "PAD / CLTI / Peripheral",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2022
+    },
+    "EV116": {
+      "citation": "Ren J, Liu D, Li G, Duan J, Dong J, Liu Z. Prediction and Risk Stratification of Cardiovascular Disease in Diabetic Kidney Disease Patients. Front Cardiovasc Med. 2022;9:923549. doi:10.3389/fcvm.2022.923549",
+      "journal": "Front Cardiovasc Med",
+      "domain": "PAD / CLTI / Peripheral",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": false,
+      "year": 2022
+    },
+    "EV131": {
+      "citation": "Gómez Gutiérrez OA, Imbrognio F, De la Torre OA, Herrera Vegas D, Fabiani MA. The Illusion of Precision: Artificial Intelligence Cannot yet Reliably Predict Individual Outcomes in Infrapopliteal Chronic Limb-Threatening Ischemia. Ann Vasc Surg. 2026;132:592-601. doi:10.1016/j.avsg.2026.07.004",
+      "journal": "Ann Vasc Surg",
+      "domain": "PAD / CLTI / Peripheral",
+      "ecri": 20,
+      "is_jevt": false,
+      "is_llm": true,
+      "year": 2026
+    },
+    "EV170": {
+      "citation": "Balakrishnan N, Bunnell B, York J, Vemulapalli A, Wildenberg J, Brovold C, et al. Evaluating growth patterns and rupture risk to determine the repair threshold for saccular abdominal aortic aneurysms. J Vasc Surg. 2026;84(5):1180-1186. doi:10.1016/j.jvs.2026.05.054",
+      "journal": "J Vasc Surg",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": true,
+      "year": 2026
+    },
+    "EV171": {
+      "citation": "Dinc R, Ardic N. Systematic Scoring Differences in Large Language Model-Based Clinical Benchmarking Reveal Evaluator-Dependent Divergence: Controlled Evaluation Study. JMIR AI. 2026;5:e103962. doi:10.2196/103962",
+      "journal": "JMIR AI",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": true,
+      "year": 2026
+    },
+    "EV172": {
+      "citation": "Ong W, Tan G, Ting YH, Ge S, Tan YL, Low XZ, et al. Automating the Management of Extraspinal Findings in Magnetic Resonance Imaging Spine Studies Using a Privacy-Preserving Large Language Model: Retrospective Validation Study. J Med Internet Res. 2026;28:e86251. doi:10.2196/86251",
+      "journal": "J Med Internet Res",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": true,
+      "year": 2026
+    },
+    "EV173": {
+      "citation": "Li J, Zhang J, Tao X, Chen Y, Xun S, Qin G, et al. A Multidisciplinary Team-Based Large Language Model Framework for Predicting Postoperative Neurological Complications in Acute Type A Aortic Dissection: Model Development and Validation Study. J Med Internet Res. 2026;28:e91257. doi:10.2196/91257",
+      "journal": "J Med Internet Res",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 45,
+      "is_jevt": false,
+      "is_llm": true,
+      "year": 2026
+    },
+    "EV174": {
+      "citation": "Alexiou VG, Vassiliou A, Sumpio BE, Geroulakos G, Kakkos SK. An Artificial Intelligence Application for Standardized Expert-Level Interpretation of Vascular Clinical Practice Guidelines. Ann Vasc Surg. 2026;128:473-483. doi:10.1016/j.avsg.2026.03.020",
+      "journal": "Ann Vasc Surg",
+      "domain": "PAD / CLTI / Peripheral",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": true,
+      "year": 2026
+    },
+    "EV177": {
+      "citation": "Zhu S, Abudupataer M, Wang Y, Zhang H, Lai H, Zhu K, et al. Physics-Informed Neural Networks Meet Multimodal Large Language Models: Biomechanical Simulation in Aortic Aneurysm. Cyborg Bionic Syst. 2026;7:0658. doi:10.34133/cbsystems.0658",
+      "journal": "Cyborg Bionic Syst",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 5,
+      "is_jevt": false,
+      "is_llm": true,
+      "year": 2026
+    },
+    "EV178": {
+      "citation": "Ekingen E, Ucdal M. Comparative Performance of Multimodal and Unimodal Large Language Models Versus Multicenter Human Clinical Experts in Aortic Dissection Management. Diagnostics (Basel). 2026;16(2). doi:10.3390/diagnostics16020323",
+      "journal": "Diagnostics (Basel)",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 10,
+      "is_jevt": false,
+      "is_llm": true,
+      "year": 2026
+    },
+    "EV179": {
+      "citation": "Cetin HK, Demir T. Assessing the knowledge of ChatGPT and Google Gemini in answering peripheral artery disease-related questions. Vascular. 2025;33(6):1282-1287. doi:10.1177/17085381251315999",
+      "journal": "Vascular",
+      "domain": "PAD / CLTI / Peripheral",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": true,
+      "year": 2025
+    },
+    "EV181": {
+      "citation": "Flanagan CP, Trang K, Nacario J, Schneider PA, Gasper WJ, Conte MS, et al. Large language models can accurately populate Vascular Quality Initiative procedural databases using narrative operative reports. J Vasc Surg. 2025;81(4):973-982. doi:10.1016/j.jvs.2024.12.002",
+      "journal": "J Vasc Surg",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 10,
+      "is_jevt": false,
+      "is_llm": true,
+      "year": 2025
+    },
+    "EV182": {
+      "citation": "Bertges DJ, Beck AW, Schermerhorn M, Eskandari MK, Eldrup-Jorgensen J, Liebscher S, et al. Testing ChatGPT's Ability to Provide Patient and Physician Information on Aortic Aneurysm. J Surg Res. 2025;307:129-138. doi:10.1016/j.jss.2025.01.015",
+      "journal": "J Surg Res",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": true,
+      "year": 2025
+    },
+    "EV183": {
+      "citation": "Goyal A, Tariq MD, Ahsan A, Brateanu A. Can ChatGPT 4.0 Diagnose Acute Aortic Dissection? Integrating Artificial Intelligence into Medical Diagnostics. Am J Cardiol. 2025;239:90-92. doi:10.1016/j.amjcard.2025.01.010",
+      "journal": "Am J Cardiol",
+      "domain": "Aortic / AAA / EVAR",
+      "ecri": 0,
+      "is_jevt": false,
+      "is_llm": true,
+      "year": 2025
+    }
+  }
+}
