@@ -177,7 +177,80 @@ def add_fig(doc, img_path, caption, width_in=6.2):
     add_p(doc, caption, size=9.2, italic=True, align="j", sa=8, line=1.15)
 
 
-TITLE_STR = "Endovascular Artificial Intelligence Before and After TRIPOD+AI (2019–2026): A Multi-Year Reporting Audit, Open-Access Full-Text Verification, and Prevalence-Shift Decision-Curve Sensitivity Analysis"
+TITLE_STR = "Reporting Readiness of Endovascular Artificial Intelligence Before and After TRIPOD+AI: A 162-Study Audit With Full-Text Verification"
+
+
+def build_visual_abstract():
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import FancyBboxPatch
+
+    N = SSOT["N_primary"]
+    R = SSOT["readiness"]
+    FT_A = SSOT["fulltext_audit"]
+    G = SSOT["dca_grid"]
+    P30 = G["primary_30_10"]
+    ev_ratio = round(FT_A["metrics"]["Has_ExternalVal"]["ft_pct"] / max(0.1, FT_A["metrics"]["Has_ExternalVal"]["abs_pct"]), 1)
+
+    fig, ax = plt.subplots(figsize=(12.8, 7.2), dpi=300)
+    ax.set_xlim(0, 100); ax.set_ylim(0, 100); ax.axis("off")
+
+    # Header banner
+    ax.add_patch(FancyBboxPatch((1.5, 84), 97, 14, boxstyle="round,pad=0.6", fc="#1B365D", ec="none"))
+    ax.text(50, 93.2, "Reporting Readiness of Endovascular AI Before and After TRIPOD+AI (2019–2026)",
+            ha="center", va="center", color="white", fontsize=14.5, fontweight="bold")
+    ax.text(50, 87.5, f"Quota-Stratified Audit of N = {N} Verified Primary Studies  |  n = {FT_A['n']} Open-Access PMC Full Texts  |  2D Prevalence-Shift DCA",
+            ha="center", va="center", color="#D6E4F0", fontsize=10.5)
+
+    # Panel 1: Cohort & Design
+    ax.add_patch(FancyBboxPatch((2, 22), 30, 58, boxstyle="round,pad=0.8", fc="#F4F7FA", ec="#1B365D", lw=1.6))
+    ax.add_patch(FancyBboxPatch((2, 72), 30, 8, boxstyle="round,pad=0.4", fc="#2B4C7E", ec="none"))
+    ax.text(17, 76, "1. COHORT & DESIGN", ha="center", va="center", color="white", fontsize=11, fontweight="bold")
+    ax.text(17, 65, f"N = {N} Verified Studies", ha="center", va="center", color="#1B365D", fontsize=13, fontweight="bold")
+    ax.text(17, 57, f"Pre-TRIPOD+AI (2019–2023): n = {SSOT['pre_n']}\nPost-TRIPOD+AI (2024–2026): n = {SSOT['post_n']}",
+            ha="center", va="center", color="#222222", fontsize=9.8, linespacing=1.45)
+    ax.text(17, 43, f"Aortic / AAA / EVAR: n = {SSOT['domains']['Aortic / AAA / EVAR']['n']}\nCarotid / CAS / CEA: n = {SSOT['domains']['Carotid / CAS / CEA']['n']}\nPAD / CLTI / Peripheral: n = {SSOT['domains']['PAD / CLTI / Peripheral']['n']}",
+            ha="center", va="center", color="#333333", fontsize=9.6, linespacing=1.45)
+    ax.text(17, 29, f"14 JEVT Primary Studies\n12 Overlapping Vascular LLM Studies\n{FT_A['n']} PMC Full-Text XML Audits",
+            ha="center", va="center", color="#1B365D", fontsize=9.5, fontweight="bold", linespacing=1.45)
+
+    # Panel 2: Key Audit Findings
+    ax.add_patch(FancyBboxPatch((35, 22), 30, 58, boxstyle="round,pad=0.8", fc="#F4F7FA", ec="#1B365D", lw=1.6))
+    ax.add_patch(FancyBboxPatch((35, 72), 30, 8, boxstyle="round,pad=0.4", fc="#2B4C7E", ec="none"))
+    ax.text(50, 76, "2. KEY AUDIT FINDINGS", ha="center", va="center", color="white", fontsize=11, fontweight="bold")
+    ax.text(50, 64.5, "Post-2023 Abstract Gains\n(Holm-Adjusted Fisher Exact)", ha="center", va="center", color="#1B365D", fontsize=10.5, fontweight="bold")
+    ax.text(50, 53.5, f"External Validation:\n{R['Has_ExternalVal']['pre_pct']}% → {R['Has_ExternalVal']['post_pct']}%  (p_Holm = {R['Has_ExternalVal']['p_holm']:.3f})\n\nCalibration:\n{R['Has_Calibration']['pre_pct']}% → {R['Has_Calibration']['post_pct']}%  (p_Holm = {R['Has_Calibration']['p_holm']:.3f})",
+            ha="center", va="center", color="#222222", fontsize=9.5, linespacing=1.25)
+    ax.add_patch(FancyBboxPatch((37, 25), 26, 16, boxstyle="round,pad=0.5", fc="#FDEBD0", ec="#B2182B", lw=1.2))
+    ax.text(50, 35.5, f"~{ev_ratio}× Abstract Under-Counting", ha="center", va="center", color="#B2182B", fontsize=10.5, fontweight="bold")
+    ax.text(50, 29.2, f"External Validation (n={FT_A['n']} OA):\n{FT_A['metrics']['Has_ExternalVal']['abs_pct']}% Abstract vs {FT_A['metrics']['Has_ExternalVal']['ft_pct']}% Full Text\nFull-Text DCA Still Rare ({FT_A['metrics']['Has_DCA']['ft_pct']}%)",
+            ha="center", va="center", color="#222222", fontsize=8.8, linespacing=1.25)
+
+    # Panel 3: Clinical Utility & Takeaway
+    ax.add_patch(FancyBboxPatch((68, 22), 30, 58, boxstyle="round,pad=0.8", fc="#F4F7FA", ec="#1B365D", lw=1.6))
+    ax.add_patch(FancyBboxPatch((68, 72), 30, 8, boxstyle="round,pad=0.4", fc="#B2182B", ec="none"))
+    ax.text(83, 76, "3. CLINICAL IMPACT", ha="center", va="center", color="white", fontsize=11, fontweight="bold")
+    ax.text(83, 64, f"Fixed External AUC = {SSOT['auc']['ext_med']}\n(30% Tertiary → 10% Community)", ha="center", va="center", color="#1B365D", fontsize=10.0, fontweight="bold")
+    ax.text(83, 52, f"Scaled Brier Score (BSS):\n{P30['bss_recal']:+.3f} (Recalibrated) → {P30['bss_uncal']:+.3f} (Uncal.)\n\nNet Harm Zone (NB < 0):\nBegins at p_t ≥ {P30['harm_pt']}%\n(2D Grid Range: 12% to >45%)",
+            ha="center", va="center", color="#222222", fontsize=9.4, linespacing=1.25)
+    ax.add_patch(FancyBboxPatch((70, 25), 26, 15, boxstyle="round,pad=0.5", fc="#E8F5E9", ec="#1B7837", lw=1.2))
+    ax.text(83, 35.2, "Recalibration Rescues Utility", ha="center", va="center", color="#1B7837", fontsize=10.0, fontweight="bold")
+    ax.text(83, 29.2, "Require External Validation,\nLocal Logistic Recalibration,\n& DCA Before Bedside Use",
+            ha="center", va="center", color="#222222", fontsize=8.8, linespacing=1.25)
+
+    # Footer banner
+    ax.add_patch(FancyBboxPatch((1.5, 4), 97, 13, boxstyle="round,pad=0.6", fc="#EBF1F6", ec="#1B365D", lw=1.0))
+    ax.text(50, 12.2, "TAKEAWAY FOR ENDOVASCULAR CLINICIANS & REVIEWERS",
+            ha="center", va="center", color="#1B365D", fontsize=10.5, fontweight="bold")
+    ax.text(50, 7.2, "Post-2023 reporting improved across every vascular specialty, yet abstract audits miss ~2/3 of full-text external validations and DCA remains scarce.\nHigh AUC alone does not prevent calibration-drift harm under hospital prevalence shift; require external recalibration and DCA.",
+            ha="center", va="center", color="#222222", fontsize=9.2, linespacing=1.3)
+
+    plt.tight_layout(pad=0.3)
+    out_va = SUB_DIR / "07_Visual_Abstract_JEVT.png"
+    plt.savefig(out_va, dpi=300, bbox_inches="tight", facecolor="white")
+    plt.close()
+    print(f"SUCCESS: Built mandatory JEVT Visual Abstract -> {out_va.name}")
 
 
 def build_title_page():
@@ -240,11 +313,15 @@ def build_manuscript(blinded=False):
                 "Abstract-level external validation and calibration reporting rose after 2023 relative to the 2019–2023 baseline, yet abstract audits under-count full-text reporting roughly threefold and full-text DCA remains uncommon. Because realistic hospital prevalence shifts can push uncalibrated high-AUC models into negative net benefit across surgical decision thresholds, mandatory external recalibration and DCA reporting are essential before bedside adoption.")
     add_label_p(doc, "Keywords: ", "Artificial intelligence; Endovascular therapy; TRIPOD+AI; External validation; Calibration; Decision curve analysis; Large language models", size=10.0, sa=8)
 
-    # --- COMPULSORY JEVT CLINICAL IMPACT ---
+    # --- COMPULSORY JEVT CLINICAL IMPACT (strictly ~90 words / <=10 lines) ---
     add_h1(doc, "Clinical Impact")
-    add_p(doc,
-          f"Endovascular clinicians frequently evaluate AI tools advertising internal AUCs above 0.85 for aortic repair, carotid stenting, and peripheral artery disease. Auditing {N} verified primary studies (2019–2026) alongside {FT_A['n']} open-access PMC full texts reveals two practical lessons: first, post-2023 external validation and calibration reporting have risen significantly yet remain incomplete, and abstract-only reviews under-count full-text validation roughly {ev_ft_ratio}-fold; second, our 2D parameter-grid decision analysis maps the exact prevalence-shift boundaries where an uncalibrated model with external AUC {A['ext_med']} enters net clinical harm, equipping surgeons and reviewers with an actionable validation checklist.",
-          size=10.5, sa=10, line=1.2)
+    ci_txt = (
+        f"Endovascular clinicians frequently evaluate AI tools advertising internal AUCs above 0.85 for aortic repair, carotid stenting, and peripheral artery disease. "
+        f"Auditing {N} verified primary studies (2019–2026) alongside {FT_A['n']} open-access PMC full texts shows that post-2023 external validation and calibration reporting rose significantly yet remain incomplete, while abstract-only reviews under-count full-text external validation roughly {ev_ft_ratio}-fold and full-text DCA remains rare. "
+        f"Our parameter-grid decision analysis maps where uncalibrated high-AUC models enter net clinical harm under hospital prevalence shifts, providing surgeons and reviewers a practical 5-point validation checklist."
+    )
+    assert len(ci_txt.split()) <= 100, f"Clinical Impact too long: {len(ci_txt.split())} words!"
+    add_p(doc, ci_txt, size=10.5, sa=10, line=1.2)
 
     # --- SECTION 1: INTRODUCTION ---
     add_h1(doc, "1. Introduction")
@@ -301,9 +378,9 @@ def build_manuscript(blinded=False):
     add_p(doc,
           f"Abstract-level reporting was broadly consistent across Aortic/AAA/EVAR, Carotid/CAS/CEA, and PAD/CLTI (Table 2). Within the overlapping vascular LLM/foundation-model sub-cohort (n = {LLM['n']}; not additive to the three clinical domains), abstract-level external validation was {LLM['ext_pct']}% ({LLM['ext_k']}/{LLM['n']}), calibration {LLM['cal_pct']}% ({LLM['cal_k']}/{LLM['n']}), DCA {LLM['dca_pct']}% ({LLM['dca_k']}/{LLM['n']}), and open code {LLM['open_pct']}% ({LLM['open_k']}/{LLM['n']}). As a secondary composite summary, median abstract-level ECRI was {E['median']}/100 (IQR {E['iqr_lo']}–{E['iqr_hi']}; mean {E['mean']}/100; Supplementary Table S3), correlating almost perfectly with an equal-weighted 7-item index (Spearman ρ = {E['spearman_weighted_vs_equal']}, p < 0.001) and yielding identical Pre- versus Post-TRIPOD+AI conclusions under both weighting schemes (weighted {fmt_p(E['p_era'])}; equal-weighted {fmt_p(E['eq_p_era'])}).")
 
-    add_h2(doc, "3.4 Discrimination and Illustrative 2D Parameter-Grid DCA Sensitivity Analysis")
+    add_h2(doc, "3.4 Discrimination and Illustrative Prevalence-Shift Decision-Curve Sensitivity")
     add_p(doc,
-          f"Among abstracts reporting numeric discrimination, median internal AUC was {A['int_med']} (n = {A['int_n']}; IQR {A['int_q25']}–{A['int_q75']}) compared with median external AUC {A['ext_med']} (n = {A['ext_n']}; IQR {A['ext_q25']}–{A['ext_q75']}; Mann–Whitney {fmt_p(A['mwu_p'])}; Figure 2B). Figure 3A and Supplementary Table S4 illustrate DCA curves at fixed external AUC ({A['ext_med']}). Transferring an uncalibrated tertiary-center model (30% prior, slope 1.45) to a 10% community vascular cohort (Δα = +{P30['delta_alpha']:.2f}) collapsed the base-rate-adjusted Scaled Brier Score (BSS) from {P30['bss_recal']:+.3f} (recalibrated) to {P30['bss_uncal']:+.3f} and crossed into active net clinical harm (NB < 0) at surgical thresholds p_t ≥ {P30['harm_pt']}% (NB {P30['nb_uncal_30']:+.4f} vs {P30['nb_recal_30']:+.4f} at p_t = 30%). Under milder shifts, net harm emerged at p_t ≥ {G['mild_25_10']['harm_pt']}% (25%→10%, slope 1.35) and p_t ≥ {M20['harm_pt']}% (20%→10%, slope 1.25). Across the complete 2D prevalence-ratio by slope grid (Figure 3B), the critical net-harm boundary p_t* spanned >45% (minimal shift: 1.5×, slope 1.0) down to {G['grid_min_harm_pt']:.0f}% (4.0×, slope 2.0), placing uncalibrated models directly inside the 15%–35% thresholds typical of elective EVAR reintervention, prophylactic carotid stenting, and CLTI triage. Two-parameter logistic recalibration eliminated the net-harm zone across every scenario.")
+          f"Among abstracts reporting numeric discrimination, median internal AUC was {A['int_med']} (n = {A['int_n']}; IQR {A['int_q25']}–{A['int_q75']}) compared with median external AUC {A['ext_med']} (n = {A['ext_n']}; IQR {A['ext_q25']}–{A['ext_q75']}; Mann–Whitney {fmt_p(A['mwu_p'])}; Figure 2B). To illustrate the clinical consequence of omitting calibration and DCA despite preserved discrimination, Figure 3 maps Net Benefit and base-rate-adjusted Scaled Brier Score (BSS) at fixed external AUC ({A['ext_med']}) across realistic tertiary-to-community prevalence shifts (full threshold grid in Supplementary Table S4). Under a 30% to 10% prevalence shift (Δα = +{P30['delta_alpha']:.2f}, slope 1.45), BSS fell from {P30['bss_recal']:+.3f} to {P30['bss_uncal']:+.3f} and uncalibrated predictions entered net clinical harm (NB < 0) at thresholds p_t ≥ {P30['harm_pt']}% (and p_t ≥ {M20['harm_pt']}% under a milder 20% to 10% shift). Across the 2D prevalence-ratio by slope grid (Figure 3B), the critical harm boundary p_t* spanned >45% down to {G['grid_min_harm_pt']:.0f}%, intersecting typical 15%–35% vascular intervention thresholds; two-parameter logistic recalibration eliminated the net-harm zone across every scenario.")
 
     add_fig(doc, f3,
             f"Figure 3. Illustrative Decision Curve Analysis and 2D parameter-grid sensitivity analysis at fixed external discrimination (AUC = {A['ext_med']}). "
@@ -435,9 +512,9 @@ def build_supplementary_and_github():
     G = SSOT["dca_grid"]
     A = SSOT["auc"]
 
-    add_p(doc, "ONLINE SUPPLEMENTARY MATERIAL", size=11, bold=True, align="c", sa=4)
+    add_p(doc, "ONLINE SUPPLEMENTARY MATERIAL (BLINDED FOR PEER REVIEW)", size=11, bold=True, align="c", sa=4)
     add_p(doc, TITLE_STR, size=12, bold=True, align="c", sa=5, line=1.15)
-    add_p(doc, f"Reproducible code and data repository: {GITHUB_URL}", size=9.5, italic=True, align="c", sa=10)
+    add_p(doc, "Reproducible code and data repository link provided on Title Page for double-blind review.", size=9.5, italic=True, align="c", sa=10)
 
     add_h1(doc, "Supplementary Methods")
     add_h2(doc, "S1.1 Quota-Stratified Search Strategy and Two-Stage Eligibility Flow")
@@ -501,13 +578,10 @@ def build_supplementary_and_github():
     for png in (BASE / "figures_v4").glob("*.png"):
         shutil.copy2(png, SUB_FIG / png.name)
 
-    # Clean GitHub repository folder (ONLY relevant reproducible v4 files!)
+    # Clean GitHub repository folder (preserve .git if initialized!)
     gh = BASE / "github_repo"
-    if gh.exists():
-        shutil.rmtree(gh)
-    (gh / "scripts").mkdir(parents=True)
-    (gh / "data").mkdir(parents=True)
-    (gh / "figures").mkdir(parents=True)
+    for sub in ("scripts", "data", "figures"):
+        (gh / sub).mkdir(parents=True, exist_ok=True)
     for s in ["run_007_v3_balanced_harvest_and_fulltext.py", "fetch_pmc_fulltext_batch.py",
               "run_007_v4_final_clean_and_stats.py", "build_jevt_v4_sage_ready.py"]:
         shutil.copy2(BASE / s, gh / "scripts" / s)
@@ -556,3 +630,4 @@ if __name__ == "__main__":
     build_manuscript(blinded=False)
     build_cover_letter()
     build_supplementary_and_github()
+    build_visual_abstract()

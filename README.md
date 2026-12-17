@@ -2,7 +2,7 @@
 
 Reproducible audit dataset, open-access PMC full-text verification records, and 2D prevalence-shift Decision Curve Analysis (DCA) code accompanying:
 
-> **Endovascular Artificial Intelligence Before and After TRIPOD+AI (2019–2026): A Multi-Year Reporting Audit, Open-Access Full-Text Verification, and Prevalence-Shift Decision-Curve Sensitivity Analysis**  
+> **Reporting Readiness of Endovascular Artificial Intelligence Before and After TRIPOD+AI: A 162-Study Audit With Full-Text Verification**  
 > Benjamin Goodluck Otuya — Department of Human Physiology, Ahmadu Bello University, Zaria, Nigeria
 
 ## Verified Summary (N = 162 Primary Human Endovascular AI Studies)
